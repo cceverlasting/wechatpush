@@ -7,9 +7,6 @@ import { normalizeFeishuMessage, replyPreflightStatus, shouldHandleMessage } fro
 import { createAnalyzeJob, isDuplicateMessage } from "@/lib/storage/runtime";
 import { logger } from "@/lib/utils/logger";
 
-export const runtime = "nodejs";
-export const maxDuration = 10;
-
 export async function POST(req: Request) {
   const requestId = crypto.randomUUID();
 

@@ -1,4 +1,5 @@
 import { getEnv } from "@/lib/config/env";
+import type { AppEnv } from "@/lib/config/env";
 
 type TenantTokenCache = {
   expiresAt: number;
@@ -7,12 +8,12 @@ type TenantTokenCache = {
 
 let tenantTokenCache: TenantTokenCache = null;
 
-export async function getTenantAccessToken() {
+export async function getTenantAccessToken(envOverride?: AppEnv) {
   if (tenantTokenCache && tenantTokenCache.expiresAt > Date.now() + 60_000) {
     return tenantTokenCache.token;
   }
 
-  const env = getEnv();
+  const env = envOverride ?? getEnv();
   const response = await fetch("https://open.feishu.cn/open-apis/auth/v3/tenant_access_token/internal", {
     body: JSON.stringify({
       app_id: env.FEISHU_APP_ID,

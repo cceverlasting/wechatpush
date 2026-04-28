@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "wechatpush",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-04-28",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "APP_BASE_URL": "http://127.0.0.1:8787",
+    "APP_ENV": "development",
+    "FEISHU_ENABLE_ENCRYPTION": "false"
+  }
+}

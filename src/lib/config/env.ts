@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const envSchema = z.object({
+export const envSchema = z.object({
   APP_BASE_URL: z.string().url().default("http://localhost:3000"),
   APP_ENV: z.string().default("development"),
   APP_SECRET: z.string().min(1).optional(),
@@ -15,7 +15,11 @@ export type AppEnv = z.infer<typeof envSchema>;
 
 let cachedEnv: AppEnv | null = null;
 
+export function parseEnv(source: Record<string, unknown>): AppEnv {
+  return envSchema.parse(source);
+}
+
 export function getEnv(): AppEnv {
-  cachedEnv ??= envSchema.parse(process.env);
+  cachedEnv ??= parseEnv(process.env);
   return cachedEnv;
 }

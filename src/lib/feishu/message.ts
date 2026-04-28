@@ -1,3 +1,4 @@
+import type { AppEnv } from "@/lib/config/env";
 import { getTenantAccessToken } from "@/lib/feishu/auth";
 import type { ArticlePreflightResult, NormalizedFeishuMessage } from "@/lib/types";
 
@@ -117,8 +118,8 @@ export function inferAnalyzeMode(text: string): "deep_summary" | "precheck" | "v
   return "precheck";
 }
 
-async function feishuRequest(url: string, body: Record<string, unknown>) {
-  const token = await getTenantAccessToken();
+async function feishuRequest(url: string, body: Record<string, unknown>, env?: AppEnv) {
+  const token = await getTenantAccessToken(env);
   const response = await fetch(url, {
     body: JSON.stringify(body),
     headers: {
@@ -139,6 +140,7 @@ async function feishuRequest(url: string, body: Record<string, unknown>) {
 }
 
 export async function replyMessage(params: {
+  env?: AppEnv;
   messageId: string;
   replyInThread?: boolean;
   text: string;
@@ -149,11 +151,12 @@ export async function replyMessage(params: {
     msg_type: "text",
     reply_in_thread: params.replyInThread ?? false,
     uuid: params.uuid,
-  });
+  }, params.env);
 }
 
 export async function sendMessageToChat(params: {
   chatId: string;
+  env?: AppEnv;
   text: string;
   uuid?: string;
 }) {
@@ -162,10 +165,14 @@ export async function sendMessageToChat(params: {
     msg_type: "text",
     receive_id: params.chatId,
     uuid: params.uuid,
-  });
+  }, params.env);
 }
 
-export async function replyPreflightStatus(message: NormalizedFeishuMessage, preflight: ArticlePreflightResult) {
+export async function replyPreflightStatus(
+  message: NormalizedFeishuMessage,
+  preflight: ArticlePreflightResult,
+  env?: AppEnv,
+) {
   let text = "已收到消息。";
 
   if (preflight.extractionStatus === "ok") {
@@ -194,6 +201,7 @@ export async function replyPreflightStatus(message: NormalizedFeishuMessage, pre
   }
 
   await replyMessage({
+    env,
     messageId: message.messageId,
     replyInThread: Boolean(message.threadId),
     text,

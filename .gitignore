@@ -29,6 +29,8 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+.cf-*.log
+.wrangler-debug.log
 
 # env files (can opt-in for committing if needed)
 .env*
@@ -36,6 +38,14 @@ yarn-error.log*
 # vercel
 .vercel
 
+# cloudflare
+.wrangler/
+.open-next/
+cloudflare-env.d.ts
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local scaffolding
+bootstrap-app/
